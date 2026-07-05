@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Impostor a Bordo</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ======================= TELA: ENTRAR ======================= -->
+<section id="screen-join" class="screen active">
+  <div class="stars"></div>
+  <div class="panel">
+    <h1>🛸 IMPOSTOR A BORDO</h1>
+    <p class="subtitle">Nave Ícaro-7 — quem estará entre nós?</p>
+
+    <label>Seu nome</label>
+    <input id="input-name" maxlength="16" placeholder="Digite seu nome" autocomplete="off">
+
+    <label>Escolha seu avatar</label>
+    <div id="emoji-picker" class="emoji-grid"></div>
+
+    <div class="join-options">
+      <button id="btn-create-room" class="btn btn-primary">🚀 Criar Sala (Host)</button>
+      <div class="divider">ou</div>
+      <input id="input-room-code" maxlength="4" placeholder="CÓDIGO DA SALA" autocomplete="off" style="text-transform:uppercase">
+      <button id="btn-join-room" class="btn btn-secondary">🔑 Entrar na Sala</button>
+    </div>
+
+    <p id="join-error" class="error-text"></p>
+    <p class="hint">Para jogar em LAN: um jogador roda o servidor e cria a sala; os demais acessam o mesmo endereço de rede local mostrado no terminal do host e entram com o código.</p>
+  </div>
+</section>
+
+<!-- ======================= TELA: LOBBY ======================= -->
+<section id="screen-lobby" class="screen">
+  <div class="stars"></div>
+  <div class="panel panel-wide">
+    <h2>Sala <span id="lobby-code">----</span></h2>
+    <p class="subtitle">Compartilhe este código com os outros jogadores</p>
+
+    <div class="mode-select" id="mode-select">
+      <button class="mode-btn active" data-mode="normal">
+        <span class="mode-icon">🕵️</span>
+        <span class="mode-name">Modo Normal</span>
+        <span class="mode-desc">10 jogadores · 8 tripulantes / 2 impostores<br>Tarefas, reuniões e votação</span>
+      </button>
+      <button class="mode-btn" data-mode="escondeesconde">
+        <span class="mode-icon">🙈</span>
+        <span class="mode-name">Esconde-Esconde</span>
+        <span class="mode-desc">15 jogadores · 14 tripulantes / 1 impostor<br>O impostor é revelado a todos! Sem reuniões.</span>
+      </button>
+    </div>
+
+    <h3>Jogadores (<span id="lobby-count">0</span>/<span id="lobby-max">10</span>)</h3>
+    <div id="lobby-players" class="player-list"></div>
+
+    <button id="btn-start-game" class="btn btn-primary btn-big">▶️ Iniciar Partida</button>
+    <p id="lobby-hint" class="hint">Aguardando o host iniciar a partida...</p>
+  </div>
+</section>
+
+<!-- ======================= TELA: JOGO ======================= -->
+<section id="screen-game" class="screen">
+  <div id="hud-top">
+    <div id="hud-role"></div>
+    <div id="hud-tasks"></div>
+    <div id="hud-timer"></div>
+  </div>
+
+  <canvas id="game-canvas" width="1000" height="700"></canvas>
+
+  <div id="hud-bottom">
+    <div id="task-list-panel"><h4>📋 Tarefas</h4><ul id="task-list"></ul></div>
+    <div id="action-buttons">
+      <button id="btn-interact" class="action-btn hidden">✋ Usar</button>
+      <button id="btn-kill" class="action-btn kill-btn hidden">🔪 Matar</button>
+      <button id="btn-report" class="action-btn hidden">📢 Reportar corpo</button>
+      <button id="btn-emergency" class="action-btn hidden">🆘 Emergência</button>
+    </div>
+  </div>
+
+  <div id="impostor-banner" class="hidden"></div>
+</section>
+
+<!-- ======================= OVERLAY: MINIGAME DE TAREFA ======================= -->
+<div id="overlay-task" class="overlay hidden">
+  <div class="task-box">
+    <h3 id="task-title">Tarefa</h3>
+    <div id="task-content"></div>
+    <button id="btn-close-task" class="btn btn-secondary">Cancelar</button>
+  </div>
+</div>
+
+<!-- ======================= OVERLAY: REUNIÃO ======================= -->
+<div id="overlay-meeting" class="overlay hidden">
+  <div class="meeting-box">
+    <h2 id="meeting-title">🚨 Reunião de Emergência</h2>
+    <div id="meeting-timer">20s</div>
+    <div id="meeting-chat"></div>
+    <div class="chat-input-row">
+      <input id="meeting-chat-input" maxlength="150" placeholder="Diga algo suspeito...">
+      <button id="btn-send-chat" class="btn btn-secondary">Enviar</button>
+    </div>
+    <div id="meeting-votes" class="vote-grid"></div>
+  </div>
+</div>
+
+<!-- ======================= OVERLAY: FIM DE JOGO ======================= -->
+<div id="overlay-gameover" class="overlay hidden">
+  <div class="panel">
+    <h1 id="gameover-title">Fim de Jogo</h1>
+    <p id="gameover-reason"></p>
+    <div id="gameover-roles" class="player-list"></div>
+    <button id="btn-back-lobby" class="btn btn-primary">Voltar para o Lobby</button>
+  </div>
+</div>
+
+<script src="client.js"></script>
+</body>
+</html>

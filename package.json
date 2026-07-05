@@ -1,0 +1,10 @@
+{
+  "name": "impostor-a-bordo",
+  "version": "1.0.0",
+  "description": "Jogo de dedução social inspirado em Among Us, para jogar em LAN direto do navegador.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {}
+}
